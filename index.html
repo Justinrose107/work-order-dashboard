@@ -1,17 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Work Order Closure Tracker | Service Operations</title><meta name="description" content="Import Excel to track open work orders by region and subregion. Data stays in your browser."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23152b46'/%3E%3Cpath d='M8 9h16M8 16h10M8 23h6' stroke='%233ae0bb' stroke-width='3'/%3E%3C/svg%3E"><link rel="stylesheet" href="styles.css?v=warranty-20260918"><script defer src="xlsx.full.min.js"></script><script defer src="core.js?v=warranty-20260918"></script><script defer src="app.js?v=warranty-20260918"></script></head>
-<body><header><div class="brand"><span class="logo">▤</span><span>SERVICE OPERATIONS<small>Work orders / Closure tracking</small></span></div><span class="local">Local processing · No uploads</span></header>
-<main><div class="title-row"><div><div class="eyebrow">WORK ORDER MONITOR</div><h1>Work Order Closure Tracker</h1><p>Track outstanding work orders and follow up on service completion.</p></div><label class="upload-button" for="file">↑ Import Excel<input id="file" type="file" accept=".xlsx,.xls,.csv" hidden></label></div>
-<section id="dropzone" class="import-panel"><div class="file-icon">▦</div><div><strong id="filename">Drop your work order file here, or select Import Excel</strong><p id="filemeta">Supports .xlsx / .xls / .csv · Dashboard generated on import</p></div><button id="demo" class="secondary">View demo</button><button id="clear-saved" class="secondary clear-saved">Clear saved data</button></section>
-<div id="message" role="status" aria-live="polite"></div>
-<section class="toolbar"><label>Worksheet<select id="sheet" disabled><option>Awaiting import</option></select></label><label>Spreadsheet timezone<select id="timezone"><option value="8">Beijing UTC+8</option><option value="0">UTC</option><option value="-5">UTC−5</option><option value="1">UTC+1</option></select></label><div class="clock"><span>As of</span><strong id="asof"></strong></div><button id="refresh" class="secondary">Refresh counts</button></section>
-<section class="metrics" id="metrics"></section>
-<div class="rule">Pending closure includes open orders completed more than 72 hours ago and orders with no completion time. Exactly 72 hours is excluded. Future or invalid completion times and missing work order statuses go to Needs review.</div>
-<section class="panel region-panel"><div class="section-title"><h2>Region overview</h2><span>Click a region to filter · Counts follow other filters, excluding region and subregion.</span></div><div class="regions" id="regions"></div></section>
-<section class="panel"><div class="section-title"><h2>Work order search</h2><button class="text-button" id="reset">Reset filters</button></div><div class="filters"><label class="search">Search<input id="search" type="search" placeholder="Order number, account, owner, product, serial number…"></label><label>Region<select id="region"></select></label><label>Subregion<select id="sub"></select></label><label>Country<select id="country"></select></label><label>Work order status<select id="status"></select></label><label>Owner<select id="owner"></select></label><label>Work order type<select id="type"></select></label><label>Priority<select id="priority"></select></label><label>Asset Warranty Status<select id="warranty"></select></label></div>
-<div class="tabs" id="tabs" role="group" aria-label="Category"></div>
-<div class="table-top"><span id="resultcount">Import a work order file to begin</span><div><label class="sort-label">Sort <select id="sort"><option value="oldest">Oldest completion first</option><option value="newest">Newest completion first</option><option value="id">Work order number</option></select></label><button id="export" class="secondary" disabled>↓ Export results</button></div></div>
-<div class="table-wrap"><table><thead><tr><th>Work order / Account</th><th>Region / Subregion</th><th>Country</th><th>Work order status</th><th>Service Complete Time</th><th>Time since completion</th><th>Owner</th><th>Priority</th><th>Created On</th></tr></thead><tbody id="tbody"></tbody></table></div><div class="pagination"><span id="pageinfo"></span><div><button id="prev" class="secondary">Previous</button><button id="next" class="secondary">Next</button></div></div></section>
-<details class="panel methodology"><summary>Counting rules and region mapping</summary><div id="method"></div><p>Work orders with a Closed, Close, Cancelled or Canceled status (including Chinese equivalents) are excluded. A Completed flow status does not mean the work order is closed. Duplicate work order numbers are retained and flagged. All counts represent source rows.</p><p>Timestamps without a timezone use the selected timezone (UTC+8 by default). Counts refresh every minute. Missing completion times are shown separately because their elapsed time cannot be determined. Imported spreadsheet data and filter preferences are saved locally in this browser; use Clear saved data to remove them.</p></details>
-</main><footer>Work Order Closure Tracker <span>Excel → Region overview → Follow-up</span></footer>
-<dialog id="detail"><div class="dialog-head"><h2>Work order details</h2><button id="close-detail" aria-label="Close details">×</button></div><div id="detail-content"></div></dialog></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Work Order Dashboard · Data removed</title>
+<style>
+body { margin: 0; padding: 2rem; font: 1rem system-ui, sans-serif; color: #193343; background: #f3f6f8; }
+main { max-width: 36rem; margin: 10vh auto; padding: 2rem; background: white; border-radius: 1rem; }
+h1 { margin-top: 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Work order data removed</h1>
+<p>The published work order records have been removed.</p>
+<p id="status" role="status">Clearing dashboard data stored in this browser…</p>
+<noscript>Enable JavaScript and reload to clear any dashboard data stored in this browser.</noscript>
+</main>
+<script>
+const statusMessage = document.getElementById('status');
+let storageCleared = true;
+try {
+  localStorage.removeItem('historical-review-v1-20260831');
+  localStorage.removeItem('historical-review-v1-20260831-filters');
+  sessionStorage.removeItem('work-order-github-unlock-v1');
+} catch {
+  storageCleared = false;
+}
+
+const retryMessage = 'Close other dashboard tabs and reload to finish clearing saved data.';
+
+function showResult() {
+  statusMessage.textContent = storageCleared
+    ? 'Dashboard data saved in this browser has been cleared.'
+    : 'This browser blocked storage access. Use its site settings to clear saved data.';
+}
+
+try {
+  const removal = indexedDB.deleteDatabase('work-order-dashboard-local');
+  removal.onsuccess = showResult;
+  removal.onblocked = () => { statusMessage.textContent = retryMessage; };
+  removal.onerror = () => {
+    statusMessage.textContent = 'Could not clear all saved data. Use your browser’s site settings to clear it.';
+  };
+} catch {
+  storageCleared = false;
+  showResult();
+}
+</script>
+</body>
+</html>
